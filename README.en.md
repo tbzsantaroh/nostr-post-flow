@@ -23,7 +23,7 @@ This is the successor to the Command Palette version
   with the failed relay names and reasons
 - Assign a Custom Query Hotkey that opens Flow Launcher with `no ` already
   typed, and you can post directly from any app (assigned by the user;
-  see "Recommended settings")
+  see "From installation to posting")
 - Posting relays editable both in the settings panel and in a plain text file
 - Body limit of 10,000 characters (guards against accidental pastes).
   Newlines, tabs, and control characters from pasting are replaced with
