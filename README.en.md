@@ -32,26 +32,56 @@ This is the successor to the Command Palette version
 - The secret key is stored in Windows Credential Manager, never in a file.
   The settings input is masked (PasswordBox)
 
-## Installation
+## From installation to posting
 
-Requirements: Windows 10/11 and [Flow Launcher](https://www.flowlauncher.com/).
+Requirements: Windows 10/11.
 
-1. If Flow Launcher is already installed, skip this step. Otherwise install
-   it from the official site or with
-   `winget install --id Flow-Launcher.Flow-Launcher --source winget`,
-   and check that Alt+Space opens it
-2. Install the plugin zip with `pm install <zip URL or local path>`
-3. Open Flow Launcher settings → Plugins → no and register your secret key
+### 1. Install Flow Launcher
 
-## Recommended settings
+If Flow Launcher is already installed, skip this step. Otherwise install it
+from the [official site](https://www.flowlauncher.com/) or with
+`winget install --id Flow-Launcher.Flow-Launcher --source winget`,
+and check that Alt+Space opens it.
 
-The plugin cannot preset a hotkey. Assign one in Flow Launcher settings.
+![Flow Launcher opened](docs/images/01-flow-launcher.png)
 
-- Register `no ` (with a trailing space) in Custom Query Hotkeys and assign
-  the recommended key `Ctrl+Alt+N` to open the posting input from any app
+### 2. Install the plugin
+
+Open Flow Launcher, type `pm install no`, and press Enter.
+If the plugin is not in the plugin store yet, you can also install it with
+`pm install <zip URL>` using the zip from
+[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases).
+
+![Typing pm install no](docs/images/02-pm-install.png)
+
+### 3. Register your secret key
+
+Open Flow Launcher settings → Plugins → no, paste your secret key
+(`nsec1...`), and save. The input is masked, and the key is stored in
+Windows Credential Manager.
+
+![Registering the secret key in the settings panel](docs/images/03-settings-key.png)
+
+### 4. Assign a shortcut key
+
+The plugin cannot preset a hotkey. In Flow Launcher settings → Hotkeys →
+Custom Query Hotkeys, register `no ` (with a trailing space) and assign the
+recommended key `Ctrl+Alt+N`. You can then open the posting input from any app.
+
+![Registering no in Custom Query Hotkeys](docs/images/04-custom-query-hotkey.png)
 
 If the recommended key conflicts with another app or command, pick a
 different combination.
+
+### 5. Post
+
+Press `Ctrl+Alt+N`, type your text, and press Enter to post.
+Without the hotkey, open Flow Launcher with Alt+Space and type `no <text>`.
+
+![Typing no and the text](docs/images/05-post-input.png)
+
+No notification appears when every relay accepts the post. A notification
+appears only when some relays do not accept it, with their names and reasons.
 
 ## Where the key is stored
 
@@ -74,9 +104,10 @@ delete them as above if you want them gone.
 
 ## Usage
 
-1. Open Flow Launcher (Alt+Space by default)
-2. Type `no <text>` (the candidate and character count appear)
-3. Press Enter to post. No notification appears when every relay accepts it
+Press `Ctrl+Alt+N` (if assigned) and type your text, or open Flow Launcher
+with Alt+Space and type `no <text>`. The candidate and character count
+appear; press Enter to post. No notification appears when every relay
+accepts it.
 
 Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://relay-jp.nostr.wirednet.jp`,
 `wss://yabu.me`, `wss://r.kojira.io`.

@@ -27,25 +27,55 @@ Flow Launcherを開いて **`no 本文`** と打ち、Enterで投稿できます
 - 秘密鍵はWindows資格情報マネージャーに保存し、ファイルには書きません。
   設定パネルの入力欄は伏せ字（PasswordBox）
 
-## インストール
+## インストールから投稿まで
 
-前提: Windows 10/11 と [Flow Launcher](https://www.flowlauncher.com/)。
+前提: Windows 10/11。
 
-1. Flow Launcherが既に入っている人は、この手順を飛ばしてください。
-   入っていない場合は公式サイトか `winget install --id Flow-Launcher.Flow-Launcher --source winget`
-   でインストールし、Alt+Spaceで開くか確認する
-2. プラグインzipを `pm install <zipのURLまたはローカルパス>` でインストールする
-3. Flow Launcherの設定 → プラグイン → no を開き、秘密鍵を登録する
-   
+### 1. Flow Launcherを入れる
 
-## 推奨設定
+既に入っている人は、この手順を飛ばしてください。
+入っていない場合は[公式サイト](https://www.flowlauncher.com/)か
+`winget install --id Flow-Launcher.Flow-Launcher --source winget`
+でインストールし、Alt+Spaceで開くか確認してください。
 
-ホットキーはプラグイン側では指定できません。Flow Launcherの設定で利用者が割り当ててください。
+![Flow Launcherを開いたところ](docs/images/01-flow-launcher.png)
 
-- Custom Query Hotkeysに `no `（末尾スペース付き）を登録し、推奨キー `Ctrl+Alt+N`
-  を割り当てると、どのアプリを使っていてもこのキーで投稿入力を開ける
+### 2. プラグインを入れる
+
+Flow Launcherを開いて `pm install no` と打ち、Enterでインストールしてください。
+プラグインストアに載っていない場合は、[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases)
+のzipのURLを指定して `pm install <zipのURL>` でも入れられます。
+
+![pm install no と打ったところ](docs/images/02-pm-install.png)
+
+### 3. 秘密鍵を登録する
+
+Flow Launcherの設定 → プラグイン → no を開き、秘密鍵（`nsec1...`）を
+貼り付けて保存してください。入力欄は伏せ字で、鍵はWindows資格情報
+マネージャーに保存されます。
+
+![設定画面で秘密鍵を登録するところ](docs/images/03-settings-key.png)
+
+### 4. ショートカットキーを割り当てる
+
+ホットキーはプラグイン側では指定できません。Flow Launcherの設定 →
+ホットキー → Custom Query Hotkeysに `no `（末尾スペース付き）を登録し、
+推奨キー `Ctrl+Alt+N` を割り当ててください。どのアプリを使っていても、
+このキーで投稿入力を開けます。
+
+![Custom Query Hotkeysに no を登録したところ](docs/images/04-custom-query-hotkey.png)
 
 推奨キーが他のアプリやコマンドと衝突する場合は、別の組み合わせに変えてください。
+
+### 5. 投稿する
+
+`Ctrl+Alt+N` で開いて本文を打ち、Enterで投稿できます。
+ホットキーを割り当てていない場合は、Alt+Spaceで開いて `no 本文` と打ってください。
+
+![no 本文と打ったところ](docs/images/05-post-input.png)
+
+全リレーへ届いたときは通知しません。一部のリレーへ届かなかったときだけ、
+届かなかったリレー名と理由を通知します。
 
 ## 鍵の置き場所
 
@@ -67,9 +97,9 @@ PowerShellで `cmdkey /delete:NostrPostCmdPal/nsec` を実行してください�
 
 ## 使い方
 
-1. Flow Launcherを開く（既定は Alt+Space）
-2. `no 本文` と打つ（本文の候補と文字数が出る）
-3. Enterで投稿します。全リレーへ届いたときは通知しません
+`Ctrl+Alt+N`（割り当てた場合）で開いて本文を打つか、Alt+Spaceで開いて
+`no 本文` と打ってください。本文の候補と文字数が出て、Enterで投稿します。
+全リレーへ届いたときは通知しません。
 
 投稿先リレーは設定パネルで1行1件で変更できます。既定は次の3件です。
 `wss://relay-jp.nostr.wirednet.jp`, `wss://yabu.me`, `wss://r.kojira.io`。
