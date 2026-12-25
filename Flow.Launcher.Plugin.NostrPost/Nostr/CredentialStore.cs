@@ -11,6 +11,11 @@ internal static class CredentialStore
     private const int CredTypeGeneric = 1;
     private const int CredPersistLocalMachine = 2;
 
+    // Queryはキー入力ごとに呼ばれるため、鍵の有無は短時間キャッシュする。
+    private static readonly object CacheLock = new();
+    private static bool? _hasSecretKeyCache;
+    private static DateTime _hasSecretKeyCacheAt;
+
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct Credential
     {
@@ -55,7 +60,13 @@ internal static class CredentialStore
                 Persist = CredPersistLocalMachine,
                 UserName = "nostr",
             };
-            return CredWrite(ref credential, 0);
+            var saved = CredWrite(ref credential, 0);
+            if (saved)
+            {
+                SetHasSecretKeyCache(true);
+            }
+
+            return saved;
         }
         finally
         {
@@ -90,15 +101,43 @@ internal static class CredentialStore
 
     public static bool HasSecretKey()
     {
-        var key = LoadSecretKey();
-        if (key is null)
+        lock (CacheLock)
         {
-            return false;
+            if (_hasSecretKeyCache is { } cached
+                && DateTime.UtcNow - _hasSecretKeyCacheAt < TimeSpan.FromSeconds(5))
+            {
+                return cached;
+            }
         }
 
-        Array.Clear(key);
-        return true;
+        var key = LoadSecretKey();
+        var has = key is not null;
+        if (key is not null)
+        {
+            Array.Clear(key);
+        }
+
+        SetHasSecretKeyCache(has);
+        return has;
     }
 
-    public static bool DeleteSecretKey() => CredDelete(TargetName, CredTypeGeneric, 0);
+    public static bool DeleteSecretKey()
+    {
+        var deleted = CredDelete(TargetName, CredTypeGeneric, 0);
+        if (deleted)
+        {
+            SetHasSecretKeyCache(false);
+        }
+
+        return deleted;
+    }
+
+    private static void SetHasSecretKeyCache(bool has)
+    {
+        lock (CacheLock)
+        {
+            _hasSecretKeyCache = has;
+            _hasSecretKeyCacheAt = DateTime.UtcNow;
+        }
+    }
 }
