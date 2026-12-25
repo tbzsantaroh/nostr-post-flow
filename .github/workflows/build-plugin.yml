@@ -51,15 +51,42 @@ jobs:
         shell: pwsh
         run: |
           $version = (Get-Content publish/plugin.json -Raw | ConvertFrom-Json).Version
-          $zip = "Flow.Launcher.Plugin.NostrPost-$version.zip"
+          $base = "Flow.Launcher.Plugin.NostrPost-$version"
+          $zip = "$base.zip"
           Compress-Archive -Path publish/* -DestinationPath $zip -Force
           "ZIP_NAME=$zip" >> $env:GITHUB_ENV
+          "ZIP_BASE=$base" >> $env:GITHUB_ENV
 
+      # Flow Launcherはzip直下のplugin.jsonを読む。
+      # publish/等の外側フォルダや、zipの中のzipになっていないか確認する。
+      - name: Verify plugin zip structure
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $env:ZIP_NAME))
+          try {
+            $entries = @($archive.Entries | ForEach-Object { $_.FullName -replace '\\', '/' })
+          } finally {
+            $archive.Dispose()
+          }
+          $entries | ForEach-Object { Write-Host $_ }
+          foreach ($required in @("plugin.json", "Flow.Launcher.Plugin.NostrPost.dll", "Images/icon.png")) {
+            if ($entries -notcontains $required) {
+              throw "Missing zip entry at expected path: $required"
+            }
+          }
+          if ($entries | Where-Object { $_ -like "*.zip" -or $_ -like "publish/*" }) {
+            throw "Plugin zip must not contain a nested zip or a publish/ folder"
+          }
+
+      # 成果物はpublishの中身そのものを上げる。
+      # GitHubからダウンロードした成果物zip自体が、そのまま
+      # Flow Launcherへ指定できるプラグインzipになる(二重zip防止)。
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nostr-post-flow-plugin
-          path: ${{ env.ZIP_NAME }}
+          name: ${{ env.ZIP_BASE }}
+          path: publish/**
           if-no-files-found: error
 
       - name: Create GitHub Release
