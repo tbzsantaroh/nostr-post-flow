@@ -88,6 +88,14 @@ Saving in the settings panel writes back to this file, and manual edits take
 effect the next time the panel opens and at posting time. If the file already
 exists, default changes are not applied automatically; edit the file by hand.
 
+## Troubleshooting
+
+With Google Japanese Input, the conversion candidate window may flicker and
+disappear in the Flow Launcher search box. This happens with Flow Launcher
+itself, not with this plugin. The cause is unclear, but switching to
+Microsoft IME with Win+Space and then back to Google Japanese Input fixed it
+in one case. Microsoft IME did not show the problem.
+
 ## Building
 
 Generate the icon, then `dotnet build -c Release` (.NET 9 / Windows).

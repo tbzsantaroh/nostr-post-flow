@@ -81,6 +81,15 @@ PowerShellで `cmdkey /delete:NostrPostCmdPal/nsec` を実行してください�
 次に設定パネルを開いたときと投稿時に反映されます。既に設定ファイルがある環境では、
 既定値の変更は自動では反映されません。その場合は設定ファイルを手で書き換えてください。
 
+## トラブルシューティング
+
+Google日本語入力で入力しているとき、Flow Launcherの検索欄で変換候補が
+チラチラして消えることがあります。これはこのプラグインではなく、
+Flow Launcher本体とGoogle日本語入力の組み合わせで起きる現象です。
+原因はよく分かっていませんが、Win+Spaceで一度Microsoft IMEへ切り替えて
+からGoogle日本語入力へ戻すと直ったことがあります。Microsoft IMEでは
+この現象は起きませんでした。
+
 ## ビルド
 
 アイコン生成後に `dotnet build -c Release` してください（.NET 9 / Windows）。
