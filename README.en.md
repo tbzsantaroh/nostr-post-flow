@@ -12,8 +12,7 @@ Enter, and it posts to Nostr (kind 1). No timeline, no reactions, no replies.
 
 Open Flow Launcher, type **`no <text>`**, and press Enter to post.
 This is the successor to the Command Palette version
-([nostr-post-cmdpal](https://github.com/tbzsantaroh/nostr-post-cmdpal));
-the posting code is shared.
+([nostr-post-cmdpal](https://github.com/tbzsantaroh/nostr-post-cmdpal)).
 
 ## Features
 
@@ -28,17 +27,8 @@ the posting code is shared.
   Newlines, tabs, and control characters from pasting are replaced with
   spaces. The candidate title is truncated to 80 characters and shows the
   character count
-- The client tag will be added at final submission (empty during testing)
 - The secret key is stored in Windows Credential Manager, never in a file.
   The settings input is masked (PasswordBox)
-
-## Status (as of 2026-12-26)
-
-- First version. Building and posting on a real device are yet to be verified
-- Not yet listed in the plugin store. Distribution will be a zip on
-  GitHub Releases
-- No code signing, developer mode, or MSIX registration required
-  (the plugin is loaded from a folder)
 
 ## Installation
 
@@ -48,10 +38,8 @@ Requirements: Windows 10/11 and [Flow Launcher](https://www.flowlauncher.com/).
    it from the official site or with
    `winget install --id Flow-Launcher.Flow-Launcher --source winget`,
    and check that Alt+Space opens it
-2. Download the release zip (link to be added when ready). Before store
-   listing, install manually with `pm install <zip URL or local path>`
+2. Install the plugin zip with `pm install <zip URL or local path>`
 3. Open Flow Launcher settings → Plugins → no and register your secret key
-   (testing with a throwaway account is recommended)
 
 ## Recommended settings
 
@@ -72,8 +60,7 @@ shared with the Command Palette version (target name `NostrPostCmdPal/nsec`).
 The key is never put into Flow Launcher's settings JSON.
 
 Note: a key in Credential Manager can also be read by other processes
-running as the same Windows user. That is the trade-off of keeping a key on
-the PC; if that bothers you, use a remote-signing (NIP-46) client instead.
+running as the same Windows user. If that bothers you, use a remote-signing (NIP-46) client instead.
 
 Key switching and deletion are also in the settings panel. Switching means
 pasting a different secret key and overwriting the stored one; multiple
@@ -89,12 +76,10 @@ delete them as above if you want them gone.
 2. Type `no <text>` (the candidate and character count appear)
 3. Press Enter to post. A notification reports "投稿しました (n/m リレー)"
 
-Posting relays can be changed in the settings panel, one per line. The
-defaults match eHagaki/Rabbit (four relays confirmed to show up on Rabbit's
-Japanese timeline): `wss://nos.lol`, `wss://relay-jp.nostr.wirednet.jp`,
+Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://nos.lol`, `wss://relay-jp.nostr.wirednet.jp`,
 `wss://yabu.me`, `wss://r.kojira.io`.
 
-The source of truth for relays is `nostr-post-cmdpal.relays.txt` in the user
+Relay settings are stored in `nostr-post-cmdpal.relays.txt` in the user
 profile folder (one relay per line, `#` lines are comments, shared with the
 Command Palette version). It is created with the defaults if missing.
 Saving in the settings panel writes back to this file, and manual edits take
@@ -110,21 +95,9 @@ python scripts/generate-assets.py
 dotnet build Flow.Launcher.Plugin.NostrPost -c Release
 ```
 
-The icon source is a transparent PNG kept as base64 text at
-`Flow.Launcher.Plugin.NostrPost/Images/icon.png.b64`;
-`scripts/generate-assets.py` restores it to `Images/icon.png`
-(the generated file is not committed).
-
 Zip the output folder (`plugin.json`, the DLL, dependency DLLs, and
-`Images/icon.png`) to make the distributable package. Include the native
+`Images/icon.png`). Include the native
 Secp256k1.Net DLL as well.
-
-## Not yet verified
-
-- Building, loading, and posting on a real device
-- Whether Custom Query Hotkeys can open with `no ` pre-typed (needs a
-  real-device check)
-- Plugin store review requirements for a plugin handling a secret key
 
 ## Dependencies
 
@@ -133,18 +106,13 @@ Secp256k1.Net DLL as well.
 
 ## Acknowledgements
 
-Thanks to the following projects, which this plugin learned from:
+Thanks to the following projects, which this project learned from:
 
-- [eHagaki](https://github.com/Lokuyow/ehagaki): posting flow, default relays,
-  character-count handling, and the client-tag idea
-- [Rabbit](https://syusui-s.github.io/rabbit/): confirming visibility on the
-  Japanese timeline
-- [nos](https://github.com/PlebOne/nos): storing the key in Windows
-  Credential Manager
-- [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher) and launcher
-  extension examples such as
-  [EverythingCommandPalette](https://github.com/lin-ycv/EverythingCommandPalette):
-  extension structure and distribution
+- [eHagaki](https://github.com/Lokuyow/ehagaki)
+- [Rabbit](https://syusui-s.github.io/rabbit/)
+- [nos](https://github.com/PlebOne/nos)
+- [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher)
+- [EverythingCommandPalette](https://github.com/lin-ycv/EverythingCommandPalette)
 
 ## License
 
