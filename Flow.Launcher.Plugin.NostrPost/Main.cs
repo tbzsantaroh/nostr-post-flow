@@ -9,10 +9,6 @@ public class Main : IPlugin, ISettingProvider
 {
     private PluginInitContext? _context;
 
-    // Queryがキー入力ごとに呼ばれ、ResultのActionが古い本文を掴むことがあるため、
-    // 最新の本文をここに保持してAction側で読む。
-    private string _latestText = string.Empty;
-
     public void Init(PluginInitContext context)
     {
         _context = context;
@@ -21,7 +17,6 @@ public class Main : IPlugin, ISettingProvider
     public List<Result> Query(Query query)
     {
         var content = PostContent.Normalize(query.Search);
-        _latestText = content.Text;
 
         if (!CredentialStore.HasSecretKey())
         {
@@ -65,18 +60,21 @@ public class Main : IPlugin, ISettingProvider
                 SubTitle = $"EnterでNostrへ投稿（{content.Length:N0}文字）",
                 IcoPath = "Images\\icon.png",
                 Score = Result.MaxScore,
-                AsyncAction = async _ =>
+                Action = _ =>
                 {
-                    await PostLatestAsync();
-                    return true; // 検索ウィンドウを閉じる
+                    // 投稿は裏で進め、検索ウィンドウはすぐ閉じる。
+                    // 全リレーの応答（最大8秒のタイムアウト）を待つと体感が遅いため。
+                    var text = content.Text;
+                    _ = Task.Run(() => PostLatestAsync(text));
+                    return true;
                 },
             },
         ];
     }
 
-    private async Task PostLatestAsync()
+    private async Task PostLatestAsync(string text)
     {
-        var content = PostContent.Normalize(_latestText);
+        var content = PostContent.Normalize(text);
         if (!content.IsValid)
         {
             _context?.API.ShowMsg("投稿できません", content.Error ?? string.Empty, "Images\\icon.png");
