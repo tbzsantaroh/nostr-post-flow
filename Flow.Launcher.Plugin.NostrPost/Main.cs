@@ -60,7 +60,7 @@ public class Main : IPlugin, ISettingProvider
                 SubTitle = $"EnterでNostrへ投稿（{content.Length:N0}文字）",
                 IcoPath = "Images\\icon.png",
                 Score = Result.MaxScore,
-                Action = _ =>
+                Action = unused =>
                 {
                     // 投稿は裏で進め、検索ウィンドウはすぐ閉じる。
                     // 全リレーの応答（最大8秒のタイムアウト）を待つと体感が遅いため。
