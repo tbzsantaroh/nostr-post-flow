@@ -19,6 +19,10 @@ internal sealed class SettingsPanel : UserControl
     };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
 
+    // 登録済み表示用のダミー。本物の鍵は入力欄に残さない。
+    private const string RegisteredPlaceholder = "●●●●●●●●●●●●";
+    private bool _showingPlaceholder;
+
     public SettingsPanel(PluginInitContext? context)
     {
         _context = context;
@@ -38,6 +42,26 @@ internal sealed class SettingsPanel : UserControl
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 4),
         });
+        if (CredentialStore.HasSecretKey())
+        {
+            ShowPlaceholder();
+        }
+
+        // ダミー表示のまま入力を始めたら、貼り付け・入力で置き換わるよう全選択する。
+        _keyBox.GotKeyboardFocus += (_, _) =>
+        {
+            if (_showingPlaceholder)
+            {
+                _keyBox.SelectAll();
+            }
+        };
+        _keyBox.PasswordChanged += (_, _) =>
+        {
+            if (_showingPlaceholder && _keyBox.Password != RegisteredPlaceholder)
+            {
+                _showingPlaceholder = false;
+            }
+        };
         panel.Children.Add(_keyBox);
 
         var keyButtons = new StackPanel
@@ -66,7 +90,7 @@ internal sealed class SettingsPanel : UserControl
         });
         panel.Children.Add(new TextBlock
         {
-            Text = $"正本は {RelaySettings.RelayFilePath} です。ここで保存するとファイルへ書き戻します。",
+            Text = $"設定ファイルは {RelaySettings.RelayFilePath} です。ここで保存するとファイルへ書き戻します。",
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 4),
         });
@@ -88,8 +112,20 @@ internal sealed class SettingsPanel : UserControl
         UpdateStatus();
     }
 
+    private void ShowPlaceholder()
+    {
+        _showingPlaceholder = true;
+        _keyBox.Password = RegisteredPlaceholder;
+    }
+
     private void SaveKey()
     {
+        if (_showingPlaceholder)
+        {
+            SetStatus("秘密鍵は登録済みです。切り替える場合は別の鍵を貼り付けてください。");
+            return;
+        }
+
         var secretKey = Bech32.ParseSecretKey(_keyBox.Password);
         if (secretKey is null)
         {
@@ -101,7 +137,11 @@ internal sealed class SettingsPanel : UserControl
         {
             var replacing = CredentialStore.HasSecretKey();
             var saved = CredentialStore.SaveSecretKey(secretKey);
-            _keyBox.Clear();
+            if (saved)
+            {
+                ShowPlaceholder();
+            }
+
             SetStatus(saved
                 ? replacing ? "秘密鍵を切り替えました。" : "秘密鍵を登録しました。"
                 : replacing ? "切り替えに失敗しました。" : "登録に失敗しました。");
@@ -131,7 +171,14 @@ internal sealed class SettingsPanel : UserControl
             return;
         }
 
-        SetStatus(CredentialStore.DeleteSecretKey()
+        var deleted = CredentialStore.DeleteSecretKey();
+        if (deleted)
+        {
+            _showingPlaceholder = false;
+            _keyBox.Clear();
+        }
+
+        SetStatus(deleted
             ? "秘密鍵を削除しました。"
             : "秘密鍵の削除に失敗しました。");
     }
