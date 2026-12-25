@@ -19,7 +19,8 @@ This is the successor to the Command Palette version
 - One-line posting only. Type `no <text>`, press Enter, Flow Launcher closes,
   and no notification appears when every relay accepts the post.
   A notification appears only when some relays do not accept it,
-  e.g. "投稿しました (n/m リレー)" (posted to n of m relays)
+  e.g. "投稿しました (n/m リレー)" (posted to n of m relays),
+  with the failed relay names and reasons
 - Assign a Custom Query Hotkey that opens Flow Launcher with `no ` already
   typed, and you can post directly from any app (assigned by the user;
   see "Recommended settings")

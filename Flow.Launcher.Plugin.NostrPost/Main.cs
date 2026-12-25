@@ -107,7 +107,7 @@ public class Main : IPlugin, ISettingProvider
             {
                 _context?.API.ShowMsg(
                     $"投稿しました ({result.Accepted}/{result.Total} リレー)",
-                    string.Empty,
+                    string.Join("; ", result.Errors),
                     "Images\\icon.png");
             }
             else
