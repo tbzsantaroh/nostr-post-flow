@@ -11,7 +11,7 @@ namespace NostrPost.Nostr;
 // kind 1 のテキスト投稿を1件作って、設定リレーへ並行送信する。それだけ。
 internal static class NostrPoster
 {
-    // eHagaki/Rabbit合わせの既定値（実機でRabbit日本語TLへの表示を確認した4件）。
+    // eHagaki/Rabbit合わせの既定値（実機でRabbit日本語TLへの表示を確認した3件）。
     // 日本リレー中心。設定画面・設定ファイルで変更できる。
     public static readonly string[] DefaultRelays =
     [
@@ -39,8 +39,7 @@ internal static class NostrPoster
         {
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         };
-        // テスト中はclientタグを付けない（tagsは空）。最終提出時に入れる。
-        static JsonArray ClientTags() => new();
+        static JsonArray ClientTags() => new() { new JsonArray { "client", "no_flow" } };
 
         var serialized = new JsonArray
         {
