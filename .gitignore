@@ -1,0 +1,4 @@
+bin/
+obj/
+*.user
+Flow.Launcher.Plugin.NostrPost/Images/icon.png

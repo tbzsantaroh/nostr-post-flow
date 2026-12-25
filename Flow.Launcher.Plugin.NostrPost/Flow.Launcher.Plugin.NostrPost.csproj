@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Flow.Launcher.Plugin.NostrPost</AssemblyName>
+    <RootNamespace>Flow.Launcher.Plugin.NostrPost</RootNamespace>
+    <Version>0.1.0</Version>
+    <Authors>tbzsantaroh</Authors>
+    <PackageProjectUrl>https://github.com/tbzsantaroh/nostr-post-flow</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tbzsantaroh/nostr-post-flow</RepositoryUrl>
+    <PackageTags>flow-launcher flow-plugin nostr</PackageTags>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>None</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="plugin.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <!-- Images\icon.png は scripts/generate-assets.py で icon.png.b64 から生成する -->
+    <Content Include="Images\icon.png" Condition="Exists('Images\icon.png')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Flow.Launcher.Plugin" Version="5.3.2" />
+    <PackageReference Include="Secp256k1.Net" Version="2.0.0" />
+  </ItemGroup>
+</Project>
