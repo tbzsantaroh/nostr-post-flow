@@ -78,7 +78,7 @@ delete them as above if you want them gone.
 2. Type `no <text>` (the candidate and character count appear)
 3. Press Enter to post. No notification appears when every relay accepts it
 
-Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://nos.lol`, `wss://relay-jp.nostr.wirednet.jp`,
+Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://relay-jp.nostr.wirednet.jp`,
 `wss://yabu.me`, `wss://r.kojira.io`.
 
 Relay settings are stored in `nostr-post-cmdpal.relays.txt` in the user

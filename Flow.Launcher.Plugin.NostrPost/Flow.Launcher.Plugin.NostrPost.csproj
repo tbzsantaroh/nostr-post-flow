@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>Flow.Launcher.Plugin.NostrPost</AssemblyName>
     <RootNamespace>Flow.Launcher.Plugin.NostrPost</RootNamespace>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <Authors>tbzsantaroh</Authors>
     <PackageProjectUrl>https://github.com/tbzsantaroh/nostr-post-flow</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tbzsantaroh/nostr-post-flow</RepositoryUrl>

@@ -71,8 +71,8 @@ PowerShellで `cmdkey /delete:NostrPostCmdPal/nsec` を実行してください�
 2. `no 本文` と打つ（本文の候補と文字数が出る）
 3. Enterで投稿します。全リレーへ届いたときは通知しません
 
-投稿先リレーは設定パネルで1行1件で変更できます。既定は次の4件です。
-`wss://nos.lol`, `wss://relay-jp.nostr.wirednet.jp`, `wss://yabu.me`, `wss://r.kojira.io`。
+投稿先リレーは設定パネルで1行1件で変更できます。既定は次の3件です。
+`wss://relay-jp.nostr.wirednet.jp`, `wss://yabu.me`, `wss://r.kojira.io`。
 
 リレー設定は、ユーザープロファイル直下の設定ファイル
 `nostr-post-cmdpal.relays.txt`（1行に1リレー、`#` で始まる行はコメント。

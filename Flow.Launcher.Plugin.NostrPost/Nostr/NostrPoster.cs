@@ -15,7 +15,6 @@ internal static class NostrPoster
     // 日本リレー中心。設定画面・設定ファイルで変更できる。
     public static readonly string[] DefaultRelays =
     [
-        "wss://nos.lol",
         "wss://relay-jp.nostr.wirednet.jp",
         "wss://yabu.me",
         "wss://r.kojira.io",
