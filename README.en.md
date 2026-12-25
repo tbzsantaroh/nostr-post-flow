@@ -124,8 +124,9 @@ exists, default changes are not applied automatically; edit the file by hand.
 With Google Japanese Input, the conversion candidate window may flicker and
 disappear in the Flow Launcher search box. This happens with Flow Launcher
 itself, not with this plugin. The cause is unclear, but switching to
-Microsoft IME with Win+Space and then back to Google Japanese Input fixed it
-in one case. Microsoft IME did not show the problem.
+Microsoft IME with Win+Space and then back to Google Japanese Input fixes it.
+The same operation fixed it when it happened again. Microsoft IME did not
+show the problem.
 
 ## Building
 
