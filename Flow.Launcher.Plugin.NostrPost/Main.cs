@@ -94,7 +94,11 @@ public class Main : IPlugin, ISettingProvider
         try
         {
             var result = await NostrPoster.PostAsync(secretKey, content.Text, RelaySettings.Relays);
-            if (result.Accepted > 0)
+            if (result.Accepted == result.Total)
+            {
+                // 全リレーへ届いたときは通知しない。
+            }
+            else if (result.Accepted > 0)
             {
                 _context?.API.ShowMsg(
                     $"投稿しました ({result.Accepted}/{result.Total} リレー)",

@@ -17,8 +17,9 @@ This is the successor to the Command Palette version
 ## Features
 
 - One-line posting only. Type `no <text>`, press Enter, Flow Launcher closes,
-  and a notification reports the result, e.g. "投稿しました (n/m リレー)"
-  (posted to n of m relays)
+  and no notification appears when every relay accepts the post.
+  A notification appears only when some relays do not accept it,
+  e.g. "投稿しました (n/m リレー)" (posted to n of m relays)
 - Assign a Custom Query Hotkey that opens Flow Launcher with `no ` already
   typed, and you can post directly from any app (assigned by the user;
   see "Recommended settings")
@@ -74,7 +75,7 @@ delete them as above if you want them gone.
 
 1. Open Flow Launcher (Alt+Space by default)
 2. Type `no <text>` (the candidate and character count appear)
-3. Press Enter to post. A notification reports "投稿しました (n/m リレー)"
+3. Press Enter to post. No notification appears when every relay accepts it
 
 Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://nos.lol`, `wss://relay-jp.nostr.wirednet.jp`,
 `wss://yabu.me`, `wss://r.kojira.io`.
