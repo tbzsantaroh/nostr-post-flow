@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using NostrPost.Nostr;
 
 namespace Flow.Launcher.Plugin.NostrPost;
@@ -18,6 +19,11 @@ internal sealed class SettingsPanel : UserControl
         MinLines = 4,
     };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _keyBadge = new()
+    {
+        FontWeight = FontWeights.Bold,
+        Margin = new Thickness(8, 0, 0, 0),
+    };
 
     // 登録済み表示用のダミー。本物の鍵は入力欄に残さない。
     private const string RegisteredPlaceholder = "●●●●●●●●●●●●";
@@ -29,12 +35,18 @@ internal sealed class SettingsPanel : UserControl
 
         var panel = new StackPanel { Margin = new Thickness(12) };
 
-        panel.Children.Add(new TextBlock
+        var keyHeader = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Margin = new Thickness(0, 0, 0, 4),
+        };
+        keyHeader.Children.Add(new TextBlock
         {
             Text = "秘密鍵（nsec1... または64桁hex）",
             FontWeight = FontWeights.Bold,
-            Margin = new Thickness(0, 0, 0, 4),
         });
+        keyHeader.Children.Add(_keyBadge);
+        panel.Children.Add(keyHeader);
         panel.Children.Add(new TextBlock
         {
             Text = "Windows資格情報マネージャーに保存します。ファイルには書きません。"
@@ -142,6 +154,7 @@ internal sealed class SettingsPanel : UserControl
                 ShowPlaceholder();
             }
 
+            UpdateKeyBadge();
             SetStatus(saved
                 ? replacing ? "秘密鍵を切り替えました。" : "秘密鍵を登録しました。"
                 : replacing ? "切り替えに失敗しました。" : "登録に失敗しました。");
@@ -178,6 +191,7 @@ internal sealed class SettingsPanel : UserControl
             _keyBox.Clear();
         }
 
+        UpdateKeyBadge();
         SetStatus(deleted
             ? "秘密鍵を削除しました。"
             : "秘密鍵の削除に失敗しました。");
@@ -197,10 +211,22 @@ internal sealed class SettingsPanel : UserControl
         SetStatus("リレーを保存しました。");
     }
 
-    private void UpdateStatus() =>
+    private void UpdateStatus()
+    {
+        UpdateKeyBadge();
         SetStatus(CredentialStore.HasSecretKey()
             ? "秘密鍵は登録済みです。"
             : "秘密鍵は未登録です。");
+    }
+
+    private void UpdateKeyBadge()
+    {
+        var registered = CredentialStore.HasSecretKey();
+        _keyBadge.Text = registered ? "✓ 登録済み" : "○ 未登録";
+        _keyBadge.Foreground = registered
+            ? new SolidColorBrush(Color.FromRgb(0x43, 0xA0, 0x47))
+            : Brushes.Gray;
+    }
 
     private void SetStatus(string message)
     {
