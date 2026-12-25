@@ -42,15 +42,14 @@ internal sealed class SettingsPanel : UserControl
         };
         keyHeader.Children.Add(new TextBlock
         {
-            Text = "秘密鍵（nsec1... または64桁hex）",
+            Text = Strings.T("secret_key_label"),
             FontWeight = FontWeights.Bold,
         });
         keyHeader.Children.Add(_keyBadge);
         panel.Children.Add(keyHeader);
         panel.Children.Add(new TextBlock
         {
-            Text = "Windows資格情報マネージャーに保存します。ファイルには書きません。"
-                   + "別の鍵を貼り付けて保存すると切り替わります（複数アカウントは保持しません）。",
+            Text = Strings.T("secret_key_note"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 4),
         });
@@ -81,11 +80,11 @@ internal sealed class SettingsPanel : UserControl
             Orientation = Orientation.Horizontal,
             Margin = new Thickness(0, 6, 0, 12),
         };
-        var saveKey = new Button { Content = "秘密鍵を保存／切り替え", Padding = new Thickness(8, 2, 8, 2) };
+        var saveKey = new Button { Content = Strings.T("save_replace_key"), Padding = new Thickness(8, 2, 8, 2) };
         saveKey.Click += (_, _) => SaveKey();
         var deleteKey = new Button
         {
-            Content = "保存した秘密鍵を削除",
+            Content = Strings.T("delete_saved_key"),
             Padding = new Thickness(8, 2, 8, 2),
             Margin = new Thickness(8, 0, 0, 0),
         };
@@ -96,13 +95,13 @@ internal sealed class SettingsPanel : UserControl
 
         panel.Children.Add(new TextBlock
         {
-            Text = "投稿先リレー（1行に1つ）",
+            Text = Strings.T("relays_label"),
             FontWeight = FontWeights.Bold,
             Margin = new Thickness(0, 0, 0, 4),
         });
         panel.Children.Add(new TextBlock
         {
-            Text = $"設定ファイルは {RelaySettings.RelayFilePath} です。ここで保存するとファイルへ書き戻します。",
+            Text = string.Format(Strings.T("relays_file_note"), RelaySettings.RelayFilePath),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 4),
         });
@@ -111,7 +110,7 @@ internal sealed class SettingsPanel : UserControl
 
         var saveRelays = new Button
         {
-            Content = "リレーを保存",
+            Content = Strings.T("save_relays"),
             Padding = new Thickness(8, 2, 8, 2),
             HorizontalAlignment = HorizontalAlignment.Left,
             Margin = new Thickness(0, 6, 0, 12),
@@ -134,14 +133,14 @@ internal sealed class SettingsPanel : UserControl
     {
         if (_showingPlaceholder)
         {
-            SetStatus("秘密鍵は登録済みです。切り替える場合は別の鍵を貼り付けてください。");
+            SetStatus(Strings.T("key_already_registered"));
             return;
         }
 
         var secretKey = Bech32.ParseSecretKey(_keyBox.Password);
         if (secretKey is null)
         {
-            SetStatus("秘密鍵の形式が正しくありません（nsec1... または64桁hex）。");
+            SetStatus(Strings.T("key_invalid_format"));
             return;
         }
 
@@ -156,8 +155,8 @@ internal sealed class SettingsPanel : UserControl
 
             UpdateKeyBadge();
             SetStatus(saved
-                ? replacing ? "秘密鍵を切り替えました。" : "秘密鍵を登録しました。"
-                : replacing ? "切り替えに失敗しました。" : "登録に失敗しました。");
+                ? replacing ? Strings.T("key_replaced") : Strings.T("key_registered")
+                : replacing ? Strings.T("key_replace_failed") : Strings.T("key_register_failed"));
         }
         finally
         {
@@ -169,14 +168,13 @@ internal sealed class SettingsPanel : UserControl
     {
         if (!CredentialStore.HasSecretKey())
         {
-            SetStatus("保存された秘密鍵はありません。");
+            SetStatus(Strings.T("no_saved_key"));
             return;
         }
 
         var answer = MessageBox.Show(
-            "Windows資格情報マネージャーから秘密鍵を削除しますか？"
-            + "削除後は投稿できなくなり、再び使うには登録し直しが必要です。",
-            "保存した秘密鍵を削除",
+            Strings.T("delete_key_confirm"),
+            Strings.T("delete_saved_key"),
             MessageBoxButton.OKCancel,
             MessageBoxImage.Warning);
         if (answer != MessageBoxResult.OK)
@@ -193,8 +191,8 @@ internal sealed class SettingsPanel : UserControl
 
         UpdateKeyBadge();
         SetStatus(deleted
-            ? "秘密鍵を削除しました。"
-            : "秘密鍵の削除に失敗しました。");
+            ? Strings.T("key_deleted")
+            : Strings.T("key_delete_failed"));
     }
 
     private void SaveRelays()
@@ -202,27 +200,27 @@ internal sealed class SettingsPanel : UserControl
         var relays = RelaySettings.SplitRelays(_relaysBox.Text);
         if (relays.Length == 0)
         {
-            SetStatus("リレーが空です。wss:// から始まるURLを1行に1つ書いてください。");
+            SetStatus(Strings.T("relays_empty"));
             return;
         }
 
         RelaySettings.SaveRelays(relays);
         _relaysBox.Text = string.Join(Environment.NewLine, RelaySettings.LoadRelays());
-        SetStatus("リレーを保存しました。");
+        SetStatus(Strings.T("relays_saved"));
     }
 
     private void UpdateStatus()
     {
         UpdateKeyBadge();
         SetStatus(CredentialStore.HasSecretKey()
-            ? "秘密鍵は登録済みです。"
-            : "秘密鍵は未登録です。");
+            ? Strings.T("key_is_registered")
+            : Strings.T("key_is_not_registered"));
     }
 
     private void UpdateKeyBadge()
     {
         var registered = CredentialStore.HasSecretKey();
-        _keyBadge.Text = registered ? "✓ 登録済み" : "○ 未登録";
+        _keyBadge.Text = registered ? Strings.T("badge_registered") : Strings.T("badge_not_registered");
         _keyBadge.Foreground = registered
             ? new SolidColorBrush(Color.FromRgb(0x43, 0xA0, 0x47))
             : Brushes.Gray;

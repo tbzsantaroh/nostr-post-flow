@@ -24,7 +24,7 @@ internal static class PostContent
     {
         if (string.IsNullOrWhiteSpace(raw))
         {
-            return new Result(string.Empty, 0, "投稿する一行を入力してください");
+            return new Result(string.Empty, 0, Flow.Launcher.Plugin.NostrPost.Strings.T("enter_one_line"));
         }
 
         var builder = new StringBuilder(raw.Length);
@@ -41,11 +41,11 @@ internal static class PostContent
         var length = text.EnumerateRunes().Count();
         if (length > MaxLength)
         {
-            return new Result(text, length, $"長すぎます（{length:N0}文字）。上限は{MaxLength:N0}文字です");
+            return new Result(text, length, string.Format(Flow.Launcher.Plugin.NostrPost.Strings.T("too_long"), length, MaxLength));
         }
 
         return text.Length == 0
-            ? new Result(string.Empty, 0, "投稿する一行を入力してください")
+            ? new Result(string.Empty, 0, Flow.Launcher.Plugin.NostrPost.Strings.T("enter_one_line"))
             : new Result(text, length, null);
     }
 

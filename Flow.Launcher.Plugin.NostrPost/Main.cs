@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows.Controls;
 using NostrPost.Nostr;
 
@@ -5,7 +6,7 @@ namespace Flow.Launcher.Plugin.NostrPost;
 
 // Flow Launcherから、文章を一行打って Nostr (kind 1) へ投稿するだけのプラグイン。
 // キーワードは "no"。`no 本文` と打ってEnterで投稿し、結果を通知する。
-public class Main : IPlugin, ISettingProvider
+public class Main : IPlugin, ISettingProvider, IPluginI18n
 {
     private PluginInitContext? _context;
 
@@ -24,8 +25,8 @@ public class Main : IPlugin, ISettingProvider
             [
                 new Result
                 {
-                    Title = "秘密鍵が未登録です",
-                    SubTitle = "Flow Launcherの設定 → プラグイン → no から秘密鍵（nsec）を登録してください",
+                    Title = Strings.T("key_not_registered"),
+                    SubTitle = Strings.T("key_not_registered_hint"),
                     IcoPath = "Images\\icon.png",
                     Score = Result.MaxScore,
                     Action = _ => false,
@@ -39,13 +40,13 @@ public class Main : IPlugin, ISettingProvider
             [
                 new Result
                 {
-                    Title = content.Text.Length > 0 ? PostContent.TitleFor(content.Text) : "no — Nostr一行投稿",
+                    Title = content.Text.Length > 0 ? PostContent.TitleFor(content.Text) : "no",
                     SubTitle = content.Error,
                     IcoPath = "Images\\icon.png",
                     Score = Result.MaxScore,
                     Action = _ =>
                     {
-                        _context?.API.ShowMsg("投稿できません", content.Error ?? string.Empty, "Images\\icon.png");
+                        _context?.API.ShowMsg(Strings.T("cannot_post"), content.Error ?? string.Empty, "Images\\icon.png");
                         return false;
                     },
                 },
@@ -57,7 +58,7 @@ public class Main : IPlugin, ISettingProvider
             new Result
             {
                 Title = PostContent.TitleFor(content.Text),
-                SubTitle = $"EnterでNostrへ投稿（{content.Length:N0}文字）",
+                SubTitle = string.Format(Strings.T("enter_to_post"), content.Length),
                 IcoPath = "Images\\icon.png",
                 Score = Result.MaxScore,
                 Action = unused =>
@@ -82,7 +83,7 @@ public class Main : IPlugin, ISettingProvider
         var content = PostContent.Normalize(text);
         if (!content.IsValid)
         {
-            _context?.API.ShowMsg("投稿できません", content.Error ?? string.Empty, "Images\\icon.png");
+            _context?.API.ShowMsg(Strings.T("cannot_post"), content.Error ?? string.Empty, "Images\\icon.png");
             return;
         }
 
@@ -90,8 +91,8 @@ public class Main : IPlugin, ISettingProvider
         if (secretKey is null)
         {
             _context?.API.ShowMsg(
-                "秘密鍵が未登録です",
-                "Flow Launcherの設定 → プラグイン → no から登録してください",
+                Strings.T("key_not_registered"),
+                Strings.T("key_not_registered_hint_short"),
                 "Images\\icon.png");
             return;
         }
@@ -106,21 +107,21 @@ public class Main : IPlugin, ISettingProvider
             else if (result.Accepted > 0)
             {
                 _context?.API.ShowMsg(
-                    $"投稿しました ({result.Accepted}/{result.Total} リレー)",
+                    string.Format(Strings.T("posted_partial"), result.Accepted, result.Total),
                     string.Join("; ", result.Errors),
                     "Images\\icon.png");
             }
             else
             {
                 _context?.API.ShowMsg(
-                    "投稿に失敗しました",
+                    Strings.T("post_failed"),
                     string.Join("; ", result.Errors),
                     "Images\\icon.png");
             }
         }
         catch (Exception ex)
         {
-            _context?.API.ShowMsg("投稿エラー", ex.Message, "Images\\icon.png");
+            _context?.API.ShowMsg(Strings.T("post_error"), ex.Message, "Images\\icon.png");
         }
         finally
         {
@@ -129,4 +130,10 @@ public class Main : IPlugin, ISettingProvider
     }
 
     public Control CreateSettingPanel() => new SettingsPanel(_context);
+
+    public string GetTranslatedPluginTitle() => Strings.T("plugin_title");
+
+    public string GetTranslatedPluginDescription() => Strings.T("plugin_description");
+
+    public void OnCultureInfoChanged(CultureInfo newCulture) => Strings.SetCulture(newCulture);
 }
