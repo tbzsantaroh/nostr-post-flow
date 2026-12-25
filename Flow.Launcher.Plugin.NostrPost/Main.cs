@@ -64,8 +64,13 @@ public class Main : IPlugin, ISettingProvider
                 {
                     // 投稿は裏で進め、検索ウィンドウはすぐ閉じる。
                     // 全リレーの応答（最大8秒のタイムアウト）を待つと体感が遅いため。
+                    // 投稿開始も少し遅らせ、ウィンドウが消える動作と競合させない。
                     var text = content.Text;
-                    _ = Task.Run(() => PostLatestAsync(text));
+                    _ = Task.Run(async () =>
+                    {
+                        await Task.Delay(300);
+                        await PostLatestAsync(text);
+                    });
                     return true;
                 },
             },
