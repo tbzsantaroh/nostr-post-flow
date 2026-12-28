@@ -1,144 +1,154 @@
-# no — Nostr一行投稿 Flow Launcherプラグイン
+# no — One-line Nostr posting for Flow Launcher
 
-[English](README.en.md)
+[日本語](README.ja.md)
 
-どこからでもショートカットキーで入力欄が開いて、最速で投稿できます。
+Press a shortcut key from anywhere and the input box opens — post to Nostr
+in the fastest possible way.
 
-このプラグインは100%生成AIで作りました。
+This plugin was built 100% with generative AI.
 
-Flow Launcherから、文章を一行打って Nostr (kind 1) へ投稿するだけのプラグインです。
-閲覧・リアクション・リプライ等の機能は入れていません。
+A Flow Launcher plugin that does exactly one thing: type one line, press
+Enter, and it posts to Nostr (kind 1). No timeline, no reactions, no replies.
 
-Flow Launcherを開いて **`no 本文`** と打ち、Enterで投稿できます。
-コマンドパレット版「no」（[nostr-post-cmdpal](https://github.com/tbzsantaroh/nostr-post-cmdpal)）
-からの移行版です。
+Open Flow Launcher, type **`no <text>`**, and press Enter to post.
+This is the successor to the Command Palette version
+([nostr-post-cmdpal](https://github.com/tbzsantaroh/nostr-post-cmdpal)).
 
-## 機能
+## Features
 
-- 一行投稿だけ。`no 本文` と打ってEnter、投稿後はFlow Launcherが閉じ、
-  全リレーへ届いたときは通知しません。一部のリレーへ届かなかったときだけ、
-  「投稿しました (n/m リレー)」と通知し、届かなかったリレー名と理由も表示します
-- Flow Launcherの「Custom Query Hotkeys」で `no ` を入力済みにして開く
-  ホットキーを割り当てれば、どのアプリからでも直接投稿できます
-  （割り当ては利用者が行います。下記「インストールから投稿まで」を参照してください）
-- 投稿先リレーを設定パネルと設定ファイルの両方で変更できる
-- 本文は上限10,000文字（誤貼り付け防止）。貼り付けで混ざった改行・タブ・制御文字は
-  空白に置き換わります。候補表示は80文字で切り詰め、文字数も表示します
-- 秘密鍵はWindows資格情報マネージャーに保存し、ファイルには書きません。
-  設定パネルの入力欄は伏せ字（PasswordBox）
+- One-line posting only. Type `no <text>`, press Enter, Flow Launcher closes,
+  and no notification appears when every relay accepts the post.
+  A notification appears only when some relays do not accept it,
+  e.g. "投稿しました (n/m リレー)" (posted to n of m relays),
+  with the failed relay names and reasons
+- Assign a Custom Query Hotkey that opens Flow Launcher with `no ` already
+  typed, and you can post directly from any app (assigned by the user;
+  see "From installation to posting")
+- Posting relays editable both in the settings panel and in a plain text file
+- Body limit of 10,000 characters (guards against accidental pastes).
+  Newlines, tabs, and control characters from pasting are replaced with
+  spaces. The candidate title is truncated to 80 characters and shows the
+  character count
+- The secret key is stored in Windows Credential Manager, never in a file.
+  The settings input is masked (PasswordBox)
 
-## インストールから投稿まで
+## From installation to posting
 
-前提: Windows 10/11。
+Requirements: Windows 10/11.
 
-### 1. Flow Launcherを入れる
+### 1. Install Flow Launcher
 
-既に入っている人は、この手順を飛ばしてください。
-入っていない場合は[公式サイト](https://www.flowlauncher.com/)か
-`winget install --id Flow-Launcher.Flow-Launcher --source winget`
-でインストールし、Alt+Spaceで開くか確認してください。
+If Flow Launcher is already installed, skip this step. Otherwise install it
+from the [official site](https://www.flowlauncher.com/) or with
+`winget install --id Flow-Launcher.Flow-Launcher --source winget`,
+and check that Alt+Space opens it.
 
-![Flow Launcherを開いたところ](docs/images/01-flow-launcher.png)
+![Flow Launcher opened](docs/images/01-flow-launcher.png)
 
-### 2. プラグインを入れる
+### 2. Install the plugin
 
-Flow Launcherを開いて `pm install no` と打ち、Enterでインストールしてください。
-プラグインストアに載っていない場合は、[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases)
-のzipのURLを指定して `pm install <zipのURL>` でも入れられます。
+Open Flow Launcher, type `pm install no`, and press Enter.
+If the plugin is not in the plugin store yet, you can also install it with
+`pm install <zip URL>` using the zip from
+[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases).
 
-![pm install no と打ったところ](docs/images/02-pm-install.png)
+![Typing pm install no](docs/images/02-pm-install.png)
 
-### 3. 秘密鍵を登録する
+### 3. Register your secret key
 
-Flow Launcherの設定 → プラグイン → no を開き、秘密鍵（`nsec1...`）を
-貼り付けて保存してください。入力欄は伏せ字で、鍵はWindows資格情報
-マネージャーに保存されます。
+Open Flow Launcher settings → Plugins → no, paste your secret key
+(`nsec1...`), and save. The input is masked, and the key is stored in
+Windows Credential Manager.
 
-![設定画面で秘密鍵を登録するところ](docs/images/03-settings-key.png)
+![Registering the secret key in the settings panel](docs/images/03-settings-key.png)
 
-### 4. ショートカットキーを割り当てる
+### 4. Assign a shortcut key
 
-ホットキーはプラグイン側では指定できません。Flow Launcherの設定 →
-ホットキー → Custom Query Hotkeysに `no `（末尾スペース付き）を登録し、
-推奨キー `Ctrl+Alt+N` を割り当ててください。どのアプリを使っていても、
-このキーで投稿入力を開けます。
+The plugin cannot preset a hotkey. In Flow Launcher settings → Hotkeys →
+Custom Query Hotkeys, register `no ` (with a trailing space) and assign the
+recommended key `Ctrl+Alt+N`. You can then open the posting input from any app.
 
-![Custom Query Hotkeysに no を登録したところ](docs/images/04-custom-query-hotkey.png)
+![Registering no in Custom Query Hotkeys](docs/images/04-custom-query-hotkey.png)
 
-推奨キーが他のアプリやコマンドと衝突する場合は、別の組み合わせに変えてください。
+If the recommended key conflicts with another app or command, pick a
+different combination.
 
-### 5. 投稿する
+### 5. Post
 
-`Ctrl+Alt+N` で開いて本文を打ち、Enterで投稿できます。
-ホットキーを割り当てていない場合は、Alt+Spaceで開いて `no 本文` と打ってください。
+Press `Ctrl+Alt+N`, type your text, and press Enter to post.
+Without the hotkey, open Flow Launcher with Alt+Space and type `no <text>`.
 
-![no 本文と打ったところ](docs/images/05-post-input.png)
+![Typing no and the text](docs/images/05-post-input.png)
 
-全リレーへ届いたときは通知しません。一部のリレーへ届かなかったときだけ、
-届かなかったリレー名と理由を通知します。
+No notification appears when every relay accepts the post. A notification
+appears only when some relays do not accept it, with their names and reasons.
 
-## 鍵の置き場所
+## Where the key is stored
 
-秘密鍵（`nsec1...` または64桁hex）は設定パネルから登録してください。
-鍵は Windows 資格情報マネージャー（Credential Manager）に保存され、ファイルには書かれません。
-投稿専用CLIの [nos](https://github.com/PlebOne/nos) と同じ置き場所で、
-コマンドパレット版と共用します（対象名 `NostrPostCmdPal/nsec`）。
-Flow Launcherの設定JSONには鍵を入れません。
+Register the secret key (`nsec1...` or 64-digit hex) from the settings panel.
+It is stored in Windows Credential Manager and never written to a file —
+the same place the posting CLI [nos](https://github.com/PlebOne/nos) uses,
+shared with the Command Palette version (target name `NostrPostCmdPal/nsec`).
+The key is never put into Flow Launcher's settings JSON.
 
-注意: 資格情報マネージャーに保存した鍵は、同じ Windows ユーザーで動く他プロセスからも読めます。
-気になる場合はリモート署名（NIP-46）方式のクライアントを使ってください。
+Note: a key in Credential Manager can also be read by other processes
+running as the same Windows user. If that bothers you, use a remote-signing (NIP-46) client instead.
 
-鍵の切り替えと削除も設定パネルから行えます。
-切り替えは別の秘密鍵（nsec）を貼り付けて上書き保存する形で、複数アカウントは保持しません。
-削除は確認ダイアログのあと、Windows資格情報マネージャーから消します。
-手動で消す場合は、Windows の「資格情報マネージャー」から `NostrPostCmdPal/nsec` を削除するか、
-PowerShellで `cmdkey /delete:NostrPostCmdPal/nsec` を実行してください。
-プラグインをアンインストールしても鍵とリレー設定ファイルは残るため、消したい場合は上記の方法で消してください。
+Key switching and deletion are also in the settings panel. Switching means
+pasting a different secret key and overwriting the stored one; multiple
+accounts are not kept. Deletion asks for confirmation, then removes the key
+from Credential Manager. To delete manually, remove `NostrPostCmdPal/nsec`
+in Windows Credential Manager or run `cmdkey /delete:NostrPostCmdPal/nsec`.
+Uninstalling the plugin leaves the key and the relay settings file in place;
+delete them as above if you want them gone.
 
-## 使い方
+## Usage
 
-`Ctrl+Alt+N`（割り当てた場合）で開いて本文を打つか、Alt+Spaceで開いて
-`no 本文` と打ってください。本文の候補と文字数が出て、Enterで投稿します。
-全リレーへ届いたときは通知しません。
+Press `Ctrl+Alt+N` (if assigned) and type your text, or open Flow Launcher
+with Alt+Space and type `no <text>`. The candidate and character count
+appear; press Enter to post. No notification appears when every relay
+accepts it.
 
-投稿先リレーは設定パネルで1行1件で変更できます。既定は次の3件です。
-`wss://relay-jp.nostr.wirednet.jp`, `wss://yabu.me`, `wss://r.kojira.io`。
+Posting relays can be changed in the settings panel, one per line. The defaults are: `wss://relay-jp.nostr.wirednet.jp`,
+`wss://yabu.me`, `wss://r.kojira.io`.
 
-リレー設定は、ユーザープロファイル直下の設定ファイル
-`nostr-post-cmdpal.relays.txt`（1行に1リレー、`#` で始まる行はコメント。
-コマンドパレット版と共用）。無ければ既定値で自動作成されます。
-設定パネルで保存するとこのファイルへ書き戻され、ファイルを手動で書き換えた場合は
-次に設定パネルを開いたときと投稿時に反映されます。既に設定ファイルがある環境では、
-既定値の変更は自動では反映されません。その場合は設定ファイルを手で書き換えてください。
+Relay settings are stored in `nostr-post-cmdpal.relays.txt` in the user
+profile folder (one relay per line, `#` lines are comments, shared with the
+Command Palette version). It is created with the defaults if missing.
+Saving in the settings panel writes back to this file, and manual edits take
+effect the next time the panel opens and at posting time. If the file already
+exists, default changes are not applied automatically; edit the file by hand.
 
-## トラブルシューティング
+## Troubleshooting
 
-Google日本語入力で入力しているとき、Flow Launcherの検索欄で変換候補が
-チラチラして消えることがあります。これはこのプラグインではなく、
-Flow Launcher本体とGoogle日本語入力の組み合わせで起きる現象です。
-原因はよく分かっていませんが、Win+Spaceで一度Microsoft IMEへ切り替えて
-からGoogle日本語入力へ戻すと直ります。再発したときも同じ操作で直りました。
-Microsoft IMEではこの現象は起きませんでした。
+With Google Japanese Input, the conversion candidate window may flicker and
+disappear in the Flow Launcher search box. This happens with Flow Launcher
+itself, not with this plugin. The cause is unclear, but switching to
+Microsoft IME with Win+Space and then back to Google Japanese Input fixes it.
+The same operation fixed it when it happened again. Microsoft IME did not
+show the problem.
 
-## ビルド
+## Building
 
-アイコン生成後に `dotnet build -c Release` してください（.NET 9 / Windows）。
+Generate the icon, then `dotnet build -c Release` (.NET 9 / Windows).
 
 ```powershell
 python scripts/generate-assets.py
 dotnet build Flow.Launcher.Plugin.NostrPost -c Release
 ```
 
-出力フォルダ（`plugin.json`、DLL、依存DLL、`Images/icon.png`）をzipに固めてください。依存の Secp256k1.Net のネイティブDLLも同梱してください。
+Zip the output folder (`plugin.json`, the DLL, dependency DLLs, and
+`Images/icon.png`). Include the native
+Secp256k1.Net DLL as well.
 
-## 依存
+## Dependencies
 
-- Flow.Launcher.Plugin（Flow LauncherプラグインSDK）
-- Secp256k1.Net（BIP-340 Schnorr署名）
+- Flow.Launcher.Plugin (Flow Launcher plugin SDK)
+- Secp256k1.Net (BIP-340 Schnorr signing)
 
-## 謝辞
+## Acknowledgements
 
-作るにあたって、以下のプロジェクトを参考にさせていただきました。ありがとうございます。
+Thanks to the following projects, which this project learned from:
 
 - [eHagaki](https://github.com/Lokuyow/ehagaki)
 - [Rabbit](https://syusui-s.github.io/rabbit/)
@@ -146,6 +156,6 @@ dotnet build Flow.Launcher.Plugin.NostrPost -c Release
 - [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher)
 - [EverythingCommandPalette](https://github.com/lin-ycv/EverythingCommandPalette)
 
-## ライセンス
+## License
 
-MIT Licenseです。詳細は [LICENSE](LICENSE) を参照してください。
+MIT License. See [LICENSE](LICENSE).
