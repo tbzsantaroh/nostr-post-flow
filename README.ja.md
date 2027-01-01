@@ -38,15 +38,15 @@ Flow Launcherを開いて **`no 本文`** と打ち、Enterで投稿できます
 `winget install --id Flow-Launcher.Flow-Launcher --source winget`
 でインストールし、Alt+Spaceで開くか確認してください。
 
-![Flow Launcherを開いたところ](docs/images/01-flow-launcher.png)
+![Flow Launcherを開いたところ](docs/images/ja/01-flow-launcher.png)
 
 ### 2. プラグインを入れる
 
-Flow Launcherを開いて `pm install no` と打ち、Enterでインストールしてください。
+Flow Launcherを開いて `pm install nostr` と打ち、Enterでインストールしてください。
 プラグインストアに載っていない場合は、[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases)
 のzipのURLを指定して `pm install <zipのURL>` でも入れられます。
 
-![pm install no と打ったところ](docs/images/02-pm-install.png)
+![pm install nostr と打ったところ](docs/images/ja/02-pm-install.png)
 
 ### 3. 秘密鍵を登録する
 
@@ -54,7 +54,7 @@ Flow Launcherの設定 → プラグイン → no を開き、秘密鍵（`nsec1
 貼り付けて保存してください。入力欄は伏せ字で、鍵はWindows資格情報
 マネージャーに保存されます。
 
-![設定画面で秘密鍵を登録するところ](docs/images/03-settings-key.png)
+![設定画面で秘密鍵を登録するところ](docs/images/ja/03-settings-key.png)
 
 ### 4. ショートカットキーを割り当てる
 
@@ -63,7 +63,7 @@ Flow Launcherの設定 → プラグイン → no を開き、秘密鍵（`nsec1
 推奨キー `Ctrl+Alt+N` を割り当ててください。どのアプリを使っていても、
 このキーで投稿入力を開けます。
 
-![Custom Query Hotkeysに no を登録したところ](docs/images/04-custom-query-hotkey.png)
+![Custom Query Hotkeysに no を登録したところ](docs/images/ja/04-custom-query-hotkey.png)
 
 推奨キーが他のアプリやコマンドと衝突する場合は、別の組み合わせに変えてください。
 
@@ -72,7 +72,7 @@ Flow Launcherの設定 → プラグイン → no を開き、秘密鍵（`nsec1
 `Ctrl+Alt+N` で開いて本文を打ち、Enterで投稿できます。
 ホットキーを割り当てていない場合は、Alt+Spaceで開いて `no 本文` と打ってください。
 
-![no 本文と打ったところ](docs/images/05-post-input.png)
+![no 本文と打ったところ](docs/images/ja/05-post-input.png)
 
 全リレーへ届いたときは通知しません。一部のリレーへ届かなかったときだけ、
 届かなかったリレー名と理由を通知します。
