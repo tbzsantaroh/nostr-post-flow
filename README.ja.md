@@ -42,11 +42,11 @@ Flow Launcherを開いて **`no 本文`** と打ち、Enterで投稿できます
 
 ### 2. プラグインを入れる
 
-Flow Launcherを開いて `pm install nostr` と打ち、Enterでインストールしてください。
+Flow Launcherを開いて `pm install no` と打ち、Enterでインストールしてください。
 プラグインストアに載っていない場合は、[Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases)
 のzipのURLを指定して `pm install <zipのURL>` でも入れられます。
 
-![pm install nostr と打ったところ](docs/images/ja/02-pm-install.png)
+![pm install no と打ったところ](docs/images/ja/02-pm-install.png)
 
 ### 3. 秘密鍵を登録する
 

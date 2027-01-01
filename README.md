@@ -47,12 +47,12 @@ and check that Alt+Space opens it.
 
 ### 2. Install the plugin
 
-Open Flow Launcher, type `pm install nostr`, and press Enter.
+Open Flow Launcher, type `pm install no`, and press Enter.
 If the plugin is not in the plugin store yet, you can also install it with
 `pm install <zip URL>` using the zip from
 [Releases](https://github.com/tbzsantaroh/nostr-post-flow/releases).
 
-![Typing pm install nostr](docs/images/02-pm-install.png)
+![Typing pm install no](docs/images/02-pm-install.png)
 
 ### 3. Register your secret key
 
